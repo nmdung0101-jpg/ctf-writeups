@@ -6,7 +6,7 @@
 
 File được cho: `chall.py`
 
-## Lỗ hỏng
+## Lỗ hổng
 - Hai số q và b được tạo nên từ 2 số nguyên tố tiếp theo của p và a nên khoảng cách giữa chúng quá gần nhau, hoàn toàn có thể phân tích ra được bằng Fermat
 
 ## Phân tích đề bài
