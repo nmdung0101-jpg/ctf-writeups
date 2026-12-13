@@ -1,6 +1,7 @@
 # Làng Xì Mi
 ## Đề Bài
 > Các tí đã tìm ra cách liên lạc mới mà lão gà khô không thể hiểu dù có nghe toàn bộ cuộc trò chuyện. Lão gà khô đã ra lệnh cho bạn dịch thứ ngôn ngữ kì lạ này và cho hắn biết Tí vua đã nói gì với cả làng !!!!
+> 
 > Author: VuiVe
 
 File được cho: `chall.py`
