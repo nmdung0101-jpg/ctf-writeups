@@ -3,7 +3,7 @@
 > Các tí đã tìm ra cách liên lạc mới mà lão gà khô không thể hiểu dù có nghe toàn bộ cuộc trò chuyện. Lão gà khô đã ra lệnh cho bạn dịch thứ ngôn ngữ kì lạ này và cho hắn biết Tí vua đã nói gì với cả làng !!!!
 > Author: VuiVe
 
-File được cho: `[chall.py]`
+File được cho: `chall.py`
 
 ## Lỗ hỏng
 - Hai số q và b được tạo nên từ 2 số nguyên tố tiếp theo của p và a nên khoảng cách giữa chúng quá gần nhau, hoàn toàn có thể phân tích ra được bằng Fermat
@@ -48,7 +48,7 @@ def feymat(N):
     while True:
         b2 = a*a - N
         b = isqrt(b2)
-        if b*b = b2:
+        if b*b == b2:
            return a-b, a+b
         a+=1
 ```
