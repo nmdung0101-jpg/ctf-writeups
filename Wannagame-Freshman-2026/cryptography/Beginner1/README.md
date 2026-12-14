@@ -1,4 +1,4 @@
-## Beginner 1
+# Beginner 1
 **Đề bài**
 > Đề bài trống đính kèm với một file chall.zip
 >
