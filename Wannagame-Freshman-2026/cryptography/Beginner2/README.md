@@ -35,4 +35,9 @@ print(enc(FLAG))
 ```
 # Phân tích đề bài
 - Trong fill chall, với bit b = 1 thì n = a^e mod p còn nếu bit b = 0 thì n = -a^e mod p
-- Ta thấy a là thặng dư bậc hai mod p tức là ở dạng (a/p) = 1 (Dạng Legendre) 
+- Ta thấy a là thặng dư bậc hai mod p tức là ở dạng (a/p) = 1 (Dạng Legendre)
+
+![Tính chất nhân Legendre](legendre-multiplicative.png)
+- Do Ledgendre có tính chất nhân nên ta có (a^e/p) = (a/p)^e = 1^e = 1. Vì vậy dù e có là bao nhiêu thì a^e vẫn là thặng dư bậc hai
+- 
+
