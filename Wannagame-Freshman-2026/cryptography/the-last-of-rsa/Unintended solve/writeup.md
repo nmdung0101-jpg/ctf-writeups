@@ -1,1 +1,43 @@
+## The Last of RSA
+# Đề bài
+> enjoy RSA while factoring is not yet in P :(
+>
+> Author: Duc
 
+- File đính kèm: `output.txt` `chall.py`
+- File chall.py:
+```python
+from sage.all import next_prime, randrange, Zmod, RealField
+from Crypto.Cipher import ARC4
+
+p = next_prime(randrange(2**512))
+q = next_prime(randrange(2**512))
+n = p * q
+
+x = RealField(512)(1)
+y = next_prime(abs(p-q))
+for itr in range(10_000):
+    x = (6*x**7 + y) / (7*x**6)
+
+print(n)
+print(x)
+flag = open("flag.txt", "rb").read()
+print(ARC4.new(p.to_bytes(64)).encrypt(flag).hex())
+```
+- File output.txt:
+```python
+13701435834231795662465011816302512507375460009212394487893132552855908695218242380349331092791208649459434721903521656294270246533185578402884756180357195948846347092343641204482062612083405467282702956213889058474420334836457312990806244899157892111717429824303708533277961906524155987616560552257437447377
+8.07997843255457610458880462409804119140551462166991282836651457272361422044781271191269939047142788379409367336697638738053976511994725112778004981064504e21
+a183de7832f50b618ef284300c7a66f8d0d8b3022ac03ca7a37751c5235c08d6b648d3dbaf3aaffa0abb23e69afdd823
+```
+# Phân tích đề bài
+- Ta có thể thấy điểm nổi bật trong source code là dòng vòng lặp 10.000 lần thể hiện mối quan hệ giữa x và y
+```python
+for itr in range(10_000):
+    x = (6*x**7 + y) / (7*x**6)
+```
+Nhận thấy:
+
+```math
+x = \frac{6x^{7} + y}{7x^{6}}
+```
