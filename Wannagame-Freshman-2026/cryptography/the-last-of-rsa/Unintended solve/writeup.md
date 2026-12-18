@@ -51,4 +51,34 @@ x = y
 ```
 - Vậy ta có thể thấy y và x là hai biến cùng tăng hay còn có nghĩa là hàm y(x) là một hàm đồng biến
 - Ta thấy y = x mà x nằm trong file output.txt nên ta sẽ phân tích y bằng dữ kiện x
-- 
+- Ta thấy  y được tạo nên từ (p-q) mà p và q được tạo nên từ số ngẫu nhiên tới 2^512
+```math
+0 < p - q < q < 2^{512}
+```
+- Trước tiên ta phải tạo hàm y(x) để tìm được y bởi vì đề bài và file output đã cho biến x ban đầu và biến x sau 10.000 vòng lặp
+
+**Hàm function(y):** (x_y và x_bandau có sẵn)
+```python
+def function(y)
+x_y = x_bandau
+for _ in range(10_000):
+    x_y = (6*x_y**7 + y) / (7*x_y**6)
+return x_y
+```
+- Từ hàm function(x), ta có thể dùng phương pháp **Binary Search** trong khoảng từ 0 tới 2^512 cho tới khi nào mà y xấp xỉ x_y
+```python
+lo = 0
+hi = 2**512
+while lo <= hi:
+     mid = (lo + hi) // 2
+     x_mid = function(mid)
+     if x_y = x_mid:
+        y = mid
+        break
+     elif x_y < mid:
+         hi = mid - 1
+     elif x_y > mid:
+         lo = mid + 1
+```
+- Ta tìm được y thì ta có thể phân tích y bằng cách lấy 2 khoảng biên trái phải của y là 2 số nguyên tố, ta đặt lowerbound = prevprime(y) và upperbound = nextprime(y) trong module sympy
+
