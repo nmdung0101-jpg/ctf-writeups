@@ -139,7 +139,6 @@ for abs in range(lowerbound, upperbound):
         x = F.gen()
         pt = x**2 - (qplusp)*x + n 
         p1, p2 = pt.roots()
-        pattern = re.compile(rb"W1\{[\x20-\x7e]+\}")
         for x in (p1[0],p2[0]):
             key = int(x).to_bytes(64)
             pt = ARC4.new(key).decrypt(ct)
