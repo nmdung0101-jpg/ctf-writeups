@@ -102,5 +102,53 @@ for abs in range(lowerbound, upperbound):
 ```
 
 - Hàm roots() trong sage trả về một list 2 giá trị [nghiệm, số lần xuất hiện], ta không biết là p1 hay p2 nên ta phải thử cả hai nghiệm p1[0] và p2[0]
-- Dùng **re.compile(rb"W1\{[\x20-\x7e]+\}")** để lọc ra các số in được
-- Dùng search trong module re để tìm flag dựa trên plaintext (Là một chuỗi loằng ngoằng có chứ flag)
+## Script giải
+```python
+from sage.all import RealField, next_prime, previous_prime, PolynomialRing, ZZ
+import re
+from re import search
+from Crypto.Cipher import ARC4 
+from gmpy2 import iroot
+n= 13701435834231795662465011816302512507375460009212394487893132552855908695218242380349331092791208649459434721903521656294270246533185578402884756180357195948846347092343641204482062612083405467282702956213889058474420334836457312990806244899157892111717429824303708533277961906524155987616560552257437447377
+x_y = RealField(512)("8.07997843255457610458880462409804119140551462166991282836651457272361422044781271191269939047142788379409367336697638738053976511994725112778004981064504e21")
+ct = bytes.fromhex("a183de7832f50b618ef284300c7a66f8d0d8b3022ac03ca7a37751c5235c08d6b648d3dbaf3aaffa0abb23e69afdd823")
+x_seed = RealField(512)('1')
+def f(y):
+    x_y = x_seed
+    for _ in range(10_000):
+        x_y = (6*x_y**7 + y) / (7*x_y**6)
+    return x_y
+lo = 0 
+hi = 2**512
+while lo <= hi:
+    mid = (hi+lo)//2
+    x_mid = f(mid)
+    if x_mid == x_y:
+        y = mid
+        break
+    elif x_mid < x_y:
+        lo = mid + 1
+    elif x_mid > x_y:
+        hi  = mid - 1
+upperbound = next_prime(y)
+lowerbound = previous_prime(y)
+for abs in range(lowerbound, upperbound):
+    qplusp, exact = iroot(abs**2 + 4*n, 2)
+    if exact:
+        F = PolynomialRing(ZZ, 'x')
+        x = F.gen()
+        pt = x**2 - (qplusp)*x + n 
+        p1, p2 = pt.roots()
+        pattern = re.compile(rb"W1\{[\x20-\x7e]+\}")
+        for x in (p1[0],p2[0]):
+            key = int(x).to_bytes(64)
+            pt = ARC4.new(key).decrypt(ct)
+            print(pt)
+```
+Output:
+```python
+b'W1{im_too_lazy_to_make_a_crypto_challenge_again}'
+b'\x8c\xf3\x07\xff\x18\xce\xc0\x99g\xa7\x03\x85k2\x95\xf9s\xa0EU\xd9\xe9\x81\xcf+\x0b!\xafM\xcfv\x11\xb8\xcf\x83\xf2\x7f\x9a!E\xe7%\xdd\xcbF\x80\xc0\x9b'
+```
+# Flag
+W1{im_too_lazy_to_make_a_crypto_challenge_again}
