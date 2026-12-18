@@ -100,3 +100,7 @@ for abs in range(lowerbound, upperbound):
        eq = x^2 - (qplusp)*x + n
        p1, p2 = eq.roots()
 ```
+
+- Hàm roots() trong sage trả về một list 2 giá trị [nghiệm, số lần xuất hiện], ta không biết là p1 hay p2 nên ta phải thử cả hai nghiệm p1[0] và p2[0]
+- Dùng **re.compile(rb"W1\{[\x20-\x7e]+\}")** để lọc ra các số in được
+- Dùng search trong module re để tìm flag dựa trên plaintext (Là một chuỗi loằng ngoằng có chứ flag)
