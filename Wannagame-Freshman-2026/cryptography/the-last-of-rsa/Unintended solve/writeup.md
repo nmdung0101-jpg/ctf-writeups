@@ -41,3 +41,14 @@ Nhận thấy:
 ```math
 x = \frac{6x^{7} + y}{7x^{6}}
 ```
+Tương đương:
+```math
+7x^{7} = 6x^{7} + y
+```
+Suy ra:
+```math
+x = y
+```
+- Vậy ta có thể thấy y và x là hai biến cùng tăng hay còn có nghĩa là hàm y(x) là một hàm đồng biến
+- Ta thấy y = x mà x nằm trong file output.txt nên ta sẽ phân tích y bằng dữ kiện x
+- 
