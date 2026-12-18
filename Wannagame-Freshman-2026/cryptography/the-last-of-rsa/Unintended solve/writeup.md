@@ -1,4 +1,4 @@
-## The Last of RSA
+# The Last of RSA
 # Đề bài
 > enjoy RSA while factoring is not yet in P :(
 >
@@ -80,5 +80,23 @@ while lo <= hi:
      elif x_y > mid:
          lo = mid + 1
 ```
-- Ta tìm được y thì ta có thể phân tích y bằng cách lấy 2 khoảng biên trái phải của y là 2 số nguyên tố, ta đặt lowerbound = prevprime(y) và upperbound = nextprime(y) trong module sympy
-
+- Ta tìm được y thì ta có thể phân tích y bằng cách lấy 2 khoảng biên trái phải của y là 2 số nguyên tố, ta đặt lowerbound = previous_prime(y) và upperbound = nextprime(y) trong module sage
+- Mục đích là phải tìm được nghiệm p và q thì cách khả thi nhất là dùng Vi-ét nên ta phải tìm được (p+q) và từ (p+q) và pq ta có thể tìm được nghiệm cho p và q
+```math
+(p+q)^2 = p^2 + 2pq + q^2 = (p-q)^2 + 4pq
+```
+Suy ra:
+```math
+p+q = \sqrt{(p-q)^2 + 4pq}
+```
+- Do (p+q) phải là số nguyên do được tạo nên từ hai số nguyên tố nên căn bậc hai của (p-q)^2 + 4pq phải là số nguyên
+- Nếu tìm được (p+q) thì ta sẽ tìm nghiệm p và q bằng phương trình x^2 - (p+q)*x + pq 
+```python
+for abs in range(lowerbound, upperbound):
+    qplusp, exact = iroot(abs**2 + 4n, 2)
+    if exact:
+       F = PolynominalRing(ZZ, 'x')
+       x = F.gen()
+       eq = x^2 - (qplusp)*x + n
+       p1, p2 = eq.roots()
+```
